@@ -73,7 +73,7 @@ class AcousticRxProgressCard extends StatelessWidget {
                 style: const TextStyle(color: Colors.white60, fontSize: 12),
               ),
               const SizedBox(height: 4),
-              const Text(
+              Text(
                 'Phase: ${rx.phase.name} · decoded packets: ${rx.packetsDecoded}. '
                 'Keep the sender playing while blocks are being collected.',
                 style: TextStyle(color: Colors.white38, fontSize: 12),
