@@ -22,6 +22,8 @@ class AcousticReceiverState extends ChangeNotifier {
   int _needed = 0;
   int _framesRepaired = 0;
   int _framesRejected = 0;
+  int _markersFound = 0;
+  double _lastConfidence = 0;
 
   AcousticRxPhase get phase => _phase;
   double get inputLevel => _inputLevel;
@@ -40,6 +42,8 @@ class AcousticReceiverState extends ChangeNotifier {
   /// Frames that passed Reed-Solomon, and frames heard but unrecoverable.
   int get framesRepaired => _framesRepaired;
   int get framesRejected => _framesRejected;
+  int get markersFound => _markersFound;
+  double get lastConfidence => _lastConfidence;
 
   /// Speed the receiver detected the sender using, empty until it locks.
   String get profileLabel => _profileLabel;
@@ -90,12 +94,16 @@ class AcousticReceiverState extends ChangeNotifier {
     required int needed,
     required int framesRepaired,
     required int framesRejected,
+    required int markersFound,
+    required double lastConfidence,
     String profileLabel = '',
   }) {
     if (_collected == collected &&
         _needed == needed &&
         _framesRepaired == framesRepaired &&
         _framesRejected == framesRejected &&
+        _markersFound == markersFound &&
+        _lastConfidence == lastConfidence &&
         _profileLabel == profileLabel) {
       return;
     }
@@ -103,6 +111,8 @@ class AcousticReceiverState extends ChangeNotifier {
     _needed = needed;
     _framesRepaired = framesRepaired;
     _framesRejected = framesRejected;
+    _markersFound = markersFound;
+    _lastConfidence = lastConfidence;
     _profileLabel = profileLabel;
     if (needed > 0 && collected < needed && micLive) {
       _phase = AcousticRxPhase.decoding;
@@ -125,6 +135,8 @@ class AcousticReceiverState extends ChangeNotifier {
     _highBandLevel = 0;
     _collected = 0;
     _needed = 0;
+    _markersFound = 0;
+    _lastConfidence = 0;
     if (!keepDecodeCount) _packetsDecoded = 0;
     notifyListeners();
   }
