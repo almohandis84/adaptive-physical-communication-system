@@ -19,6 +19,8 @@ class AcousticRxProgress {
     required this.framesRepaired,
     required this.framesRejected,
     required this.complete,
+    required this.markersFound,
+    required this.lastConfidence,
   });
 
   final int collected;
@@ -26,6 +28,8 @@ class AcousticRxProgress {
   final int framesRepaired;
   final int framesRejected;
   final bool complete;
+  final int markersFound;
+  final double lastConfidence;
 
   static const idle = AcousticRxProgress(
     collected: 0,
@@ -33,6 +37,8 @@ class AcousticRxProgress {
     framesRepaired: 0,
     framesRejected: 0,
     complete: false,
+    markersFound: 0,
+    lastConfidence: 0,
   );
 
   bool get active => needed > 0 && !complete;
@@ -96,6 +102,9 @@ class AcousticFountainModem {
   int get txSymbolsSent => _txSymbolsSent;
 
   int get txSymbolsNeeded => _txSymbolsNeeded;
+
+  int get markersFound => _syncs.values.fold(0, (n, s) => n + s.markersFound);
+  double get lastConfidence => _syncs.values.fold(0.0, (v, s) => math.max(v, s.lastConfidence));
 
   /// Profile the receiver is currently locked to, or null while it is still
   /// listening for all of them.
@@ -234,6 +243,8 @@ class AcousticFountainModem {
       framesRepaired: _framesRepaired,
       framesRejected: _framesRejected,
       complete: leading == null && _ready.isNotEmpty,
+      markersFound: markersFound,
+      lastConfidence: lastConfidence,
     );
   }
 
