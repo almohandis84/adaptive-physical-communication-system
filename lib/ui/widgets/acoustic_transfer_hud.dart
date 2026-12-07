@@ -19,7 +19,7 @@ class AcousticRxProgressCard extends StatelessWidget {
       listenable: acousticReceiverState,
       builder: (context, _) {
         final rx = acousticReceiverState;
-        if (!rx.transferActive) return const SizedBox.shrink();
+
 
         final percent = (rx.transferFraction * 100).round();
         return Container(
@@ -40,8 +40,8 @@ class AcousticRxProgressCard extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     rx.profileLabel.isEmpty
-                        ? 'Receiving over sound'
-                        : 'Receiving over sound · ${rx.profileLabel}',
+                        ? 'Sound receiver diagnostics'
+                        : 'Sound receiver · ${rx.profileLabel}',
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const Spacer(),
@@ -66,13 +66,14 @@ class AcousticRxProgressCard extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 '${rx.collected} of ${rx.needed} blocks · '
-                '${rx.framesRepaired} frames read'
+                '${rx.framesRepaired} frames repaired'
                 '${rx.framesRejected > 0 ? " · ${rx.framesRejected} too damaged" : ""}',
                 style: const TextStyle(color: Colors.white60, fontSize: 12),
               ),
               const SizedBox(height: 4),
               const Text(
-                'Keep the sender playing until this completes.',
+                'Phase: ${rx.phase.name} · decoded packets: ${rx.packetsDecoded}. '
+                'Keep the sender playing while blocks are being collected.',
                 style: TextStyle(color: Colors.white38, fontSize: 12),
               ),
             ],
