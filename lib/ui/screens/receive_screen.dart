@@ -564,10 +564,12 @@ class _SoundListenView extends StatelessWidget {
           _ => 'Tap Enable microphone if listening does not start',
         };
 
-        return Column(
-          children: [
-            Expanded(
-              child: Center(
+        return SingleChildScrollView(
+          padding: const EdgeInsets.only(bottom: 24),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 24),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -604,8 +606,7 @@ class _SoundListenView extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
-            const AcousticRxProgressCard(),
+              const AcousticRxProgressCard(),
             if (micLive) const LiveToneMeter.hearing(),
             _LevelMeter(
               label: 'Mic input',
