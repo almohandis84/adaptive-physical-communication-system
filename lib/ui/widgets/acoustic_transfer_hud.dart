@@ -67,6 +67,8 @@ class AcousticRxProgressCard extends StatelessWidget {
               Text(
                 '${rx.collected} of ${rx.needed} blocks · '
                 '${rx.framesRepaired} frames repaired'
+                ' · ${rx.markersFound} markers · '
+                'confidence ${(rx.lastConfidence * 100).round()}%'
                 '${rx.framesRejected > 0 ? " · ${rx.framesRejected} too damaged" : ""}',
                 style: const TextStyle(color: Colors.white60, fontSize: 12),
               ),
