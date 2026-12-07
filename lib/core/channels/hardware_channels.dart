@@ -302,6 +302,8 @@ class HardwareAcousticChannel implements CommChannel {
       needed: progress.needed,
       framesRepaired: progress.framesRepaired,
       framesRejected: progress.framesRejected,
+      markersFound: progress.markersFound,
+      lastConfidence: progress.lastConfidence,
       profileLabel: _modem.rxProfile?.label ?? '',
     );
 
